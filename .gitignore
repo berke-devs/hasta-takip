@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+Program/
+Program.yeni/
+Deneme/
+Yayin/
+Belgeler/
+
+# Gizli ve kişisel veri: depoya girmez
+*.pfx
+*.p12
+*.db
+*.db-shm
+*.db-wal
+sunucu.json

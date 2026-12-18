@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+             x:Class="HastaTakip.Desktop.Views.FormsView"
+             x:DataType="vm:FormsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="28,22,28,18">
+    <StackPanel>
+      <TextBlock Classes="title" Text="Muayene formları" />
+      <TextBlock Classes="soft" Text="Her çalışanın son işe giriş ya da periyodik muayene formu (EK-2). Açmak için satıra çift tıklayın; kişinin önceki formları açılan formun üstündeki &quot;Kayıtlı formlar&quot;dan seçilir. PDF'i açılan formun üstündeki &quot;PDF al&quot; ya da &quot;Özet PDF&quot; ile alınır. Var olan çalışanın yeni formu &quot;Yeni form&quot;dan, yeni çalışanınki Takip'teki &quot;Yeni çalışan&quot;dan doldurulur." />
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Spacing="10" Margin="0,16,0,12">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <TextBox Width="320" Text="{Binding Search}" PlaceholderText="Kişi, bölüm, kan grubu ya da yakınma ara">
+        <TextBox.InnerLeftContent><TextBlock Classes="icon" Text="&#xE721;" FontSize="14" Margin="10,0,0,0" /></TextBox.InnerLeftContent>
+      </TextBox>
+      <TextBlock Grid.Column="1" Classes="soft" Text="{Binding Summary}" VerticalAlignment="Center" Margin="18,0" />
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+        <Button Classes="secondary" Content="Kartı aç" Click="Card_Click" IsEnabled="{Binding #List.SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}"
+                ToolTip.Tip="Çalışan kartı: bilgiler, kontrol geçmişi, kontrol ekleme, işten ayrıldı işareti" />
+        <Button Classes="secondary" Content="Formu aç" Click="Open_Click" IsEnabled="{Binding #List.SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Button Classes="primary" Content="Yeni form" Click="New_Click" />
+      </StackPanel>
+    </Grid>
+    <WrapPanel ItemSpacing="10" LineSpacing="8">
+      <ComboBox Width="168" ItemsSource="{Binding Exams}" SelectedItem="{Binding Exam}" />
+      <ComboBox Width="190" ItemsSource="{Binding Departments}" SelectedItem="{Binding Department}" />
+      <ComboBox Width="130" ItemsSource="{Binding Collars}" SelectedItem="{Binding Collar}" />
+      <ComboBox Width="140" ItemsSource="{Binding States}" SelectedItem="{Binding State}" />
+      <ComboBox Width="176" ItemsSource="{Binding DateBases}" SelectedItem="{Binding DateBasis}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasDateFilter}">
+        <CalendarDatePicker Width="140" SelectedDate="{Binding From}" />
+        <TextBlock Text="ile" VerticalAlignment="Center" />
+        <CalendarDatePicker Width="140" SelectedDate="{Binding To}" />
+        <TextBlock Text="arası" VerticalAlignment="Center" />
+      </StackPanel>
+      <CheckBox Content="İşten ayrılanlar" IsChecked="{Binding ShowLeft}" />
+      <Button Classes="quiet" Content="Süzgeçleri temizle" Click="ClearFilters_Click" IsVisible="{Binding HasFilter}" />
+    </WrapPanel>
+    <WrapPanel ItemSpacing="10" LineSpacing="8">
+      <Button Classes="secondary" Content="İzinli" Click="Leave_Click" IsEnabled="{Binding HasSelection}" />
+      <Button Classes="secondary" Content="Raporlu" Click="Sick_Click" IsEnabled="{Binding HasSelection}" />
+      <Button Classes="secondary" Content="Sevkli" Click="Referred_Click" IsEnabled="{Binding HasSelection}" />
+      <Button Classes="secondary" Content="İşareti kaldır" Click="Clear_Click" IsEnabled="{Binding CanClear}" />
+    </WrapPanel>
+    </StackPanel>
+
+    <DataGrid x:Name="List" Grid.Row="2" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" RowHeight="38" SelectionMode="Single" DoubleTapped="List_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Tarih" SortMemberPath="Date" Width="96">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding DateText}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Ad soyad" SortMemberPath="Name" Width="155">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" FontWeight="SemiBold" Text="{Binding Name}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Bölüm" SortMemberPath="Department" Width="130">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Department}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Durum" SortMemberPath="StateText" Width="112">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="vm:FormRow">
+              <Border Classes="exam" Classes.leave="{Binding IsOnLeave}" Classes.sick="{Binding IsSickLeave}" Classes.referred="{Binding IsReferred}" IsVisible="{Binding HasState}"
+                      MinWidth="92" Margin="4,0,0,0" ToolTip.Tip="{Binding StateTip}"><TextBlock Classes="first" Text="{Binding StateText}" /></Border>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Kan grubu" SortMemberPath="BloodGroup" Width="115">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding BloodGroup}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Sigara" SortMemberPath="Smoking" Width="125">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Smoking}" ToolTip.Tip="{Binding Smoking}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Alkol" SortMemberPath="Alcohol" Width="88">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Alcohol}" ToolTip.Tip="{Binding Alcohol}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="TA" SortMemberPath="Pressure" Width="72">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Pressure}" ToolTip.Tip="Tansiyon" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="BKİ" SortMemberPath="Bmi" Width="76">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Bmi}" ToolTip.Tip="Beden kitle indeksi" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Evet denenler" SortMemberPath="Yes" Width="*" MinWidth="140">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Yes}" ToolTip.Tip="{Binding Yes}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Sonuç" SortMemberPath="Result" Width="110">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:FormRow"><TextBlock Classes="cell" Text="{Binding Result}" ToolTip.Tip="{Binding ResultTip}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock Grid.Row="3" Text="{Binding Message}" Foreground="{StaticResource Plum}" FontWeight="SemiBold" Margin="0,10,0,0" />
+  </Grid>
+</UserControl>

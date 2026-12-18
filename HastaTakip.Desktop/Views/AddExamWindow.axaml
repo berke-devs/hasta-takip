@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HastaTakip.Desktop.Views.AddExamWindow"
+        Title="Kontrol ekle" Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <StackPanel Margin="28,22" Spacing="16">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="section" Text="Kontrol ekle" />
+      <TextBlock x:Name="PeopleText" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="24">
+      <RadioButton x:Name="DoneChoice" GroupName="Kind" Content="Kontrol yapıldı" IsChecked="True" IsCheckedChanged="Kind_Changed" />
+      <RadioButton GroupName="Kind" Content="Akciğer grafisi istendi" />
+    </StackPanel>
+    <StackPanel x:Name="DonePanel">
+      <TextBlock Classes="label" Text="Yapılan kontroller" />
+      <StackPanel x:Name="TypesPanel" />
+      <TextBlock Classes="label" Text="Nedeni" Margin="0,12,0,4" />
+      <ComboBox x:Name="ReasonBox" Width="190" HorizontalAlignment="Left" SelectionChanged="Reason_Changed" />
+    </StackPanel>
+    <Grid ColumnDefinitions="190,24,190">
+      <StackPanel>
+        <TextBlock x:Name="DateLabel" Classes="label" Text="Yapıldığı tarih" />
+        <CalendarDatePicker x:Name="DateBox" />
+      </StackPanel>
+      <StackPanel x:Name="NextPanel" Grid.Column="2">
+        <TextBlock Classes="label" Text="Sonraki tarih" />
+        <CalendarDatePicker x:Name="NextBox" />
+      </StackPanel>
+    </Grid>
+    <TextBlock x:Name="HintText" Classes="soft" TextWrapping="Wrap" Margin="0,-8,0,0" />
+    <StackPanel x:Name="NotePanel">
+      <TextBlock Classes="label" Text="Not (isteğe bağlı)" />
+      <TextBox x:Name="NoteBox" MaxLength="500" />
+    </StackPanel>
+    <TextBlock x:Name="ErrorText" Classes="error" IsVisible="False" />
+    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+      <Button Classes="secondary" Content="Vazgeç" IsCancel="True" Click="Cancel_Click" />
+      <Button x:Name="SaveButton" Classes="primary" IsDefault="True" Click="Save_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>

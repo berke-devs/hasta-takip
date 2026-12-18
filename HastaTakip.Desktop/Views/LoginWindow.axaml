@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HastaTakip.Desktop.Views.LoginWindow"
+        Title="HastaTakip — Giriş" Width="720" Height="470" CanResize="False" CanMaximize="False" WindowStartupLocation="CenterScreen">
+  <!-- İTTS'in giriş penceresiyle aynı düzen: solda marka paneli, sağda dikey ortalanmış alanlar, tam genişlikte düğme. -->
+  <Window.Styles>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource Plum}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter, ^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource PlumHover}" />
+      </Style>
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="330,*">
+    <Border>
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Offset="0" Color="#3A0621" />
+          <GradientStop Offset="1" Color="#5E0B36" />
+        </LinearGradientBrush>
+      </Border.Background>
+      <Grid RowDefinitions="*,Auto">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+          <Path Width="68" Height="68" Stretch="Uniform" Margin="0,0,0,28" HorizontalAlignment="Center" Stroke="White" StrokeThickness="4" StrokeJoin="Round"
+                Data="M22,2 H42 V22 H62 V42 H42 V62 H22 V42 H2 V22 H22 Z" />
+          <TextBlock Text="Periyodik Muayene" FontSize="29" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
+          <TextBlock Text="Takip Sistemi" FontSize="29" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" />
+          <TextBlock Text="Muayene · Akciğer · Görme · İşitme" Margin="0,12,0,0" Foreground="#E6CFDA" HorizontalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="VersionText" Grid.Row="1" Margin="0,0,0,12" FontSize="12" Foreground="#E6CFDA" HorizontalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="38,0">
+      <TextBlock x:Name="HeadText" Text="Hoş geldiniz" FontSize="27" FontWeight="Bold" />
+      <TextBlock x:Name="IntroText" Text="Devam etmek için hesabınıza giriş yapın" TextWrapping="Wrap" Foreground="{StaticResource InkSoft}" />
+      <TextBlock x:Name="UpdatedText" IsVisible="False" Text="Program yeni sürüme güncellendi." Foreground="{StaticResource Okay}" FontWeight="SemiBold" Margin="0,6,0,0" />
+      <StackPanel x:Name="FullNamePanel" IsVisible="False" Margin="0,14,0,0">
+        <TextBlock Text="Ad soyad" />
+        <TextBox x:Name="FullNameBox" Margin="0,3,0,0" />
+      </StackPanel>
+      <TextBlock Text="Kullanıcı Adı" Margin="0,14,0,0" />
+      <TextBox x:Name="UsernameBox" PlaceholderText="kullanici.adi" Margin="0,3,0,0" />
+      <TextBlock Text="Şifre" Margin="0,9,0,0" />
+      <TextBox x:Name="PasswordBox" PasswordChar="●" Classes="revealPasswordButton" Margin="0,3,0,0" />
+      <StackPanel x:Name="RepeatPanel" IsVisible="False" Margin="0,9,0,0">
+        <TextBlock Text="Şifre (yeniden)" />
+        <TextBox x:Name="RepeatBox" PasswordChar="●" Classes="revealPasswordButton" Margin="0,3,0,0" />
+      </StackPanel>
+      <Grid ColumnDefinitions="*,Auto" Margin="0,5,0,0" MinHeight="20">
+        <Border x:Name="CapsLockNote" IsVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="6,1" CornerRadius="3" Background="#FFF3C4">
+          <TextBlock Text="⇪ Caps Lock açık" FontSize="12" Foreground="#6B4E0B" />
+        </Border>
+        <Button x:Name="ForgotButton" Grid.Column="1" Classes="link" Content="Şifremi unuttum?" Click="Forgot_Click" />
+      </Grid>
+      <CheckBox x:Name="RememberBox" Content="Kullanıcı adını hatırla" />
+      <CheckBox x:Name="AutoStartBox" Content="Bilgisayar açılınca program da açılsın" IsVisible="False" />
+      <TextBlock x:Name="ErrorText" Classes="error" IsVisible="False" Margin="0,6,0,0" />
+      <Button x:Name="LoginButton" Classes="primary" Content="Giriş Yap" IsDefault="True" Click="Login_Click" HorizontalAlignment="Stretch" Margin="0,12,0,0" />
+    </StackPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HastaTakip kurulumu</title>
+<style>
+  body { margin: 0; font: 16px/1.55 "Segoe UI", Arial, sans-serif; color: #231820; background: #fff; }
+  header { background: #3A0621; color: #fff; padding: 40px 24px; }
+  header div, main { max-width: 620px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.2; }
+  header p { margin: 6px 0 0; color: #E6CFDA; }
+  main { padding: 36px 24px 48px; }
+  a.indir { display: inline-block; background: #5E0B36; color: #fff; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 6px; }
+  a.indir:hover { background: #7A1448; }
+  a.indir:focus-visible { outline: 3px solid #5E0B36; outline-offset: 3px; }
+  .boyut { color: #594B55; margin-left: 12px; }
+  ol { padding-left: 22px; margin: 28px 0; }
+  li { margin-bottom: 10px; }
+  .not { border-top: 1px solid #D6CDD3; padding-top: 18px; color: #594B55; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<header><div><h1>HastaTakip</h1><p>Periyodik muayene takibi</p></div></header>
+<main>
+  <div {{hazir}}>
+    <a class="indir" href="/{{dosya}}">HastaTakip'i indir</a><span class="boyut">{{boyut}}</span>
+    <ol>
+      <li>İndirilen <b>{{dosya}}</b> dosyasını açın. Yönetici izni gerekmez.</li>
+      <li>Windows "Bilgisayarınızı korudu" derse <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a basın.</li>
+      <li>Program açılınca size verilen kullanıcı adı ve şifreyle girin.</li>
+    </ol>
+    <p class="not">Bir kez kurmanız yeterli. Yeni sürümler program açılırken kendiliğinden gelir. Kullanıcı adınız yoksa HastaTakip yöneticisinden isteyin.</p>
+  </div>
+  <p {{yok}}>Kurulum dosyası henüz sunucuya konmadı. Biraz sonra yeniden deneyin.</p>
+</main>
+</body>
+</html>

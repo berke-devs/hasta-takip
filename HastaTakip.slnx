@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HastaTakip.Core/HastaTakip.Core.csproj" />
+  <Project Path="HastaTakip.Desktop/HastaTakip.Desktop.csproj" />
+  <Project Path="HastaTakip.Server/HastaTakip.Server.csproj" />
+  <Project Path="HastaTakip.Tests/HastaTakip.Tests.csproj" />
+</Solution>

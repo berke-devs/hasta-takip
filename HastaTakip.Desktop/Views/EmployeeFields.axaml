@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+             x:Class="HastaTakip.Desktop.Views.EmployeeFields"
+             x:DataType="vm:EmployeeViewModel">
+  <!-- Çalışan kartının bilgileri: kartta ve muayene formunun ilk sayfasında aynısı. -->
+  <StackPanel Spacing="14" IsEnabled="{Binding CanWrite}">
+    <Grid ColumnDefinitions="*,12,*">
+      <StackPanel>
+        <TextBlock Classes="label" Text="Adı" />
+        <TextBox x:Name="FirstNameBox" Text="{Binding FirstName}" MaxLength="60" />
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Classes="label" Text="Soyadı" />
+        <TextBox Text="{Binding LastName}" MaxLength="60" />
+      </StackPanel>
+    </Grid>
+    <Grid ColumnDefinitions="*,12,*">
+      <StackPanel IsVisible="{Binding ShowsPrivate}">
+        <TextBlock Classes="label" Text="Kimlik no" />
+        <TextBox Text="{Binding NationalId}" MaxLength="20" PlaceholderText="TC ya da pasaport no" />
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Classes="label" Text="Cinsiyet" />
+        <ComboBox ItemsSource="{Binding Genders}" SelectedItem="{Binding Gender}" PlaceholderText="Seçin" />
+      </StackPanel>
+    </Grid>
+    <Grid ColumnDefinitions="*,12,*">
+      <StackPanel>
+        <TextBlock Classes="label" Text="Yaka tipi" />
+        <ComboBox ItemsSource="{Binding Collars}" SelectedItem="{Binding Collar}" PlaceholderText="Seçin" />
+      </StackPanel>
+      <StackPanel Grid.Column="2">
+        <TextBlock Classes="label" Text="Bölüm" />
+        <ComboBox ItemsSource="{Binding Departments}" SelectedItem="{Binding Department}" PlaceholderText="{Binding DepartmentHint}" />
+      </StackPanel>
+    </Grid>
+    <TextBlock Classes="soft" Text="Bu bölümde görme muayenesine özellikle dikkat edilir." IsVisible="{Binding VisionCare}" Margin="0,-6,0,0" />
+    <Grid ColumnDefinitions="*,12,*">
+      <StackPanel>
+        <TextBlock Classes="label" Text="İşe giriş tarihi" />
+        <CalendarDatePicker SelectedDate="{Binding HireDate}" />
+      </StackPanel>
+    </Grid>
+    <StackPanel>
+      <CheckBox Content="Yeni giren" IsChecked="{Binding NewHire}" />
+      <CheckBox Content="Engelli" IsChecked="{Binding Disabled}" IsVisible="{Binding ShowsPrivate}" />
+      <CheckBox Content="Yüksekte çalışır" IsChecked="{Binding WorksAtHeight}" />
+    </StackPanel>
+    <!-- Kontroller: bugün (formda formun tarihinde) yapılan işaretlenir; aralık kuraldaki süreyle gelir, hekim farklı süre verdiyse değiştirilir. -->
+    <StackPanel IsVisible="{Binding ShowsPrivate}">
+      <TextBlock Classes="label" Text="Kontroller" />
+      <TextBlock Classes="soft" Text="{Binding PeriodsHint}" TextWrapping="Wrap" Margin="0,0,0,8" />
+      <ItemsControl ItemsSource="{Binding Periods}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PeriodLine">
+            <Grid ColumnDefinitions="128,64,Auto,Auto" RowDefinitions="Auto,Auto" Margin="0,0,0,6" IsVisible="{Binding IsVisible}">
+              <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" Text="{Binding Text}" PlaceholderText="{Binding Placeholder}" MaxLength="4" HorizontalContentAlignment="Right" ToolTip.Tip="Kaç günde bir" />
+              <TextBlock Grid.Column="2" Text="gün" VerticalAlignment="Center" Margin="8,0,18,0" />
+              <CheckBox Grid.Column="3" Content="{Binding DoneText}" IsChecked="{Binding Done}" IsEnabled="{Binding CanTick}"
+                        ToolTip.Tip="{Binding DoneTip}" ToolTip.ShowOnDisabled="True" />
+              <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="2" IsVisible="{Binding IsCustom}">
+                <TextBlock Classes="soft" Text="{Binding RuleText}" VerticalAlignment="Center" />
+                <Button Classes="quiet" Command="{Binding ResetCommand}" ToolTip.Tip="Kuraldaki süreye dön" Padding="6,2">
+                  <TextBlock Classes="icon" Text="&#xE7A7;" FontSize="13" />
+                </Button>
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+    <StackPanel IsVisible="{Binding ShowsPrivate}">
+      <TextBlock Classes="label" Text="Açıklama" />
+      <TextBox Text="{Binding Note}" AcceptsReturn="True" TextWrapping="Wrap" Height="76" VerticalContentAlignment="Top" MaxLength="1000" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="using:HastaTakip.Core.Import"
+        x:Class="HastaTakip.Desktop.Views.ImportWindow"
+        Title="Excel'den aktar" Width="920" Height="640" MinWidth="700" MinHeight="420"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <DockPanel Margin="28,22">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,14">
+      <TextBlock Classes="section" x:Name="SummaryText" />
+      <TextBlock Classes="soft" x:Name="FileText" />
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0" Spacing="10">
+      <TextBlock x:Name="ErrorText" Classes="error" IsVisible="False" />
+      <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+        <Button Classes="secondary" Content="Vazgeç" IsCancel="True" Click="Cancel_Click" />
+        <Button Classes="primary" x:Name="ImportButton" Click="Import_Click" />
+      </StackPanel>
+    </StackPanel>
+    <TextBlock DockPanel.Dock="Top" x:Name="RemarksTitle" TextWrapping="Wrap" Margin="0,0,0,8" />
+    <DataGrid x:Name="RemarksList" MinHeight="120" SelectionMode="Single">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Satır" SortMemberPath="Row" Width="96">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="core:ImportRemark"><TextBlock Classes="cell" Text="{Binding Row}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Çalışan" SortMemberPath="Person" Width="210">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="core:ImportRemark"><TextBlock Classes="cell" FontWeight="SemiBold" Text="{Binding Person}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Denetleyin" SortMemberPath="Text" Width="*">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="core:ImportRemark">
+              <StackPanel VerticalAlignment="Center" Margin="0,7">
+                <TextBlock Classes="cell" IsVisible="{Binding Left}" FontWeight="SemiBold" Foreground="#B01E1E" Text="Bu satır aktarılmayacak" />
+                <TextBlock Classes="cell" TextWrapping="Wrap" Text="{Binding Text}" />
+              </StackPanel>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

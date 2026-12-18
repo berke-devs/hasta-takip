@@ -1,0 +1,185 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+             xmlns:v="using:HastaTakip.Desktop.Views"
+             x:Class="HastaTakip.Desktop.Views.TrackingView"
+             x:DataType="vm:TrackingViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.tile">
+      <Setter Property="Background" Value="{StaticResource Paper}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16,10,12,12" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource Paper}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Plum}" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      </Style>
+      <Style Selector="^.selected">
+        <Setter Property="Background" Value="{StaticResource PlumSoft}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Plum}" />
+      </Style>
+      <Style Selector="^.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource PlumSoft}" />
+      </Style>
+    </Style>
+    <Style Selector="TextBlock.count">
+      <Setter Property="FontSize" Value="30" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Style Selector="^.overdue"><Setter Property="Foreground" Value="{StaticResource Overdue}" /></Style>
+      <Style Selector="^.soon"><Setter Property="Foreground" Value="{StaticResource Soon}" /></Style>
+      <Style Selector="^.missing"><Setter Property="Foreground" Value="{StaticResource Missing}" /></Style>
+      <Style Selector="^.waiting"><Setter Property="Foreground" Value="{StaticResource Waiting}" /></Style>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="28,22,28,14">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Classes="title" Text="Takip" />
+        <TextBlock Classes="soft" Text="{Binding TodayText}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <Button x:Name="ExportButton" Classes="secondary" ToolTip.Tip="Listede görünenlerin hepsini (süzgeç yoksa bütün çalışanları) Excel'e ya da PDF'e aktarır">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="icon" Text="&#xEDE1;" FontSize="14" /><TextBlock Text="Aktar" />
+            <TextBlock Classes="icon" Text="&#xE70D;" FontSize="10" VerticalAlignment="Center" Margin="2,1,0,0" />
+          </StackPanel>
+          <Button.Flyout>
+            <MenuFlyout Placement="BottomEdgeAlignedLeft">
+              <MenuItem Header="Excel'e aktar" Click="Excel_Click">
+                <MenuItem.Icon><TextBlock Classes="icon" Text="&#xE80A;" FontSize="14" /></MenuItem.Icon>
+              </MenuItem>
+              <MenuItem Header="PDF'e aktar" Click="Pdf_Click">
+                <MenuItem.Icon><TextBlock Classes="icon" Text="&#xE749;" FontSize="14" /></MenuItem.Icon>
+              </MenuItem>
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+        <Button Classes="secondary" Click="Open_Click" IsEnabled="{Binding HasSingleSelection}" Content="Kartı aç" />
+        <Button Classes="secondary" Click="Appointment_Click" IsEnabled="{Binding HasSingleSelection}" IsVisible="{Binding CanWrite}" Content="Randevu ver" />
+        <Button Classes="secondary" Click="AddExam_Click" IsEnabled="{Binding HasSelection}" IsVisible="{Binding CanWrite}" Content="{Binding AddExamText}" />
+        <Button Classes="primary" Click="New_Click" IsVisible="{Binding CanWrite}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="icon" Text="&#xE710;" FontSize="13" /><TextBlock Text="Yeni çalışan" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <ItemsControl Grid.Row="1" ItemsSource="{Binding Tiles}" Margin="0,18,-12,0">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:StateTile">
+          <Button Classes="tile" Classes.selected="{Binding IsSelected}" Click="Tile_Click">
+            <StackPanel>
+              <WrapPanel ItemSpacing="10">
+                <TextBlock Classes="count" Classes.overdue="{Binding IsOverdue}" Classes.soon="{Binding IsSoon}" Classes.missing="{Binding IsMissing}" Classes.waiting="{Binding IsWaiting}"
+                           Text="{Binding Count}" />
+                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Bottom" Margin="0,0,0,6" />
+              </WrapPanel>
+              <TextBlock Classes="soft" FontSize="12.5" Text="{Binding Detail}" />
+            </StackPanel>
+          </Button>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <WrapPanel Grid.Row="2" Margin="0,16,0,6" ItemSpacing="10" LineSpacing="8">
+      <TextBox Width="230" Text="{Binding Search}" PlaceholderText="Ad, bölüm, kimlik no ara" x:Name="SearchBox">
+        <TextBox.InnerLeftContent><TextBlock Classes="icon" Text="&#xE721;" FontSize="14" Margin="10,0,0,0" /></TextBox.InnerLeftContent>
+      </TextBox>
+      <ComboBox Width="168" ItemsSource="{Binding Exams}" SelectedItem="{Binding Exam}" />
+      <ComboBox Width="190" ItemsSource="{Binding Departments}" SelectedItem="{Binding Department}" />
+      <ComboBox Width="130" ItemsSource="{Binding Collars}" SelectedItem="{Binding Collar}" />
+      <ComboBox Width="166" ItemsSource="{Binding DateBases}" SelectedItem="{Binding DateBasis}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasDateFilter}">
+        <CalendarDatePicker Width="140" SelectedDate="{Binding From}" />
+        <TextBlock Text="ile" VerticalAlignment="Center" />
+        <CalendarDatePicker Width="140" SelectedDate="{Binding To}" />
+        <TextBlock Text="arası" VerticalAlignment="Center" />
+      </StackPanel>
+      <CheckBox Content="İşten ayrılanlar" IsChecked="{Binding ShowLeft}" />
+    </WrapPanel>
+
+    <Panel Grid.Row="3" Margin="0,6,0,0">
+      <DataGrid x:Name="List" ItemsSource="{Binding View}" SelectionMode="Extended" RowHeight="54"
+                SelectionChanged="List_SelectionChanged" DoubleTapped="List_DoubleTapped">
+        <DataGrid.Columns>
+          <DataGridTemplateColumn Header="Çalışan" SortMemberPath="Name" Width="1.35*" MinWidth="170">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow">
+                <StackPanel VerticalAlignment="Center" Margin="14,0,6,0">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding Badge}" IsVisible="{Binding HasBadge}" FontSize="12" Foreground="{StaticResource Plum}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Border Classes="exam" Classes.leave="{Binding IsOnLeave}" Classes.sick="{Binding IsSickLeave}" Classes.referred="{Binding IsReferred}" IsVisible="{Binding HasState}"
+                            MinWidth="0" Padding="8,1" Margin="0,2,0,0"><TextBlock Text="{Binding StateText}" FontWeight="SemiBold" /></Border>
+                  </StackPanel>
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Bölüm" SortMemberPath="Department" Width="1.25*" MinWidth="170">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow">
+                <StackPanel VerticalAlignment="Center" Margin="14,0,6,0">
+                  <TextBlock Text="{Binding Department}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding DepartmentDetail}" FontSize="12" Foreground="{StaticResource InkSoft}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Muayene" SortMemberPath="General.SortKey" Width="*" MinWidth="120">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow"><v:ExamCellView DataContext="{Binding General}" Margin="4,0" /></DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Akciğer" SortMemberPath="ChestXray.SortKey" Width="*" MinWidth="120">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow"><v:ExamCellView DataContext="{Binding ChestXray}" Margin="4,0" /></DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Görme" SortMemberPath="Vision.SortKey" Width="*" MinWidth="120">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow"><v:ExamCellView DataContext="{Binding Vision}" Margin="4,0" /></DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="İşitme" SortMemberPath="Hearing.SortKey" Width="*" MinWidth="120">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow"><v:ExamCellView DataContext="{Binding Hearing}" Margin="4,0" /></DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Yüksekte" SortMemberPath="WorkAtHeight.SortKey" Width="*" MinWidth="136">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow"><v:ExamCellView DataContext="{Binding WorkAtHeight}" Margin="4,0" /></DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Açıklama" SortMemberPath="Note" Width="1.2*" MinWidth="150">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:EmployeeRow">
+                <TextBlock Text="{Binding Note}" ToolTip.Tip="{Binding Employee.Note}" FontSize="12.5" Foreground="{StaticResource InkSoft}" TextWrapping="Wrap"
+                           MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="12,0,8,0" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+      <TextBlock Text="{Binding EmptyText}" IsVisible="{Binding IsEmpty}" FontSize="15" FontWeight="SemiBold"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Panel>
+
+    <Grid Grid.Row="4" ColumnDefinitions="Auto,Auto,*" Margin="2,6,0,0" MinHeight="34">
+      <TextBlock Text="{Binding CountText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Classes="quiet" Content="Süzgeçleri temizle" Click="Clear_Click" IsVisible="{Binding HasFilter}" Margin="10,0,0,0" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="2" Text="{Binding Message}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource Plum}" HorizontalAlignment="Right" />
+    </Grid>
+  </Grid>
+</UserControl>

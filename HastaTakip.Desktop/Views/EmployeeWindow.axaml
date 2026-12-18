@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+        xmlns:v="using:HastaTakip.Desktop.Views"
+        x:Class="HastaTakip.Desktop.Views.EmployeeWindow"
+        x:DataType="vm:EmployeeViewModel"
+        Title="{Binding Title}" Width="1000" Height="750" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{StaticResource PlumSoft}" Padding="28,16">
+      <StackPanel>
+        <TextBlock x:Name="TitleText" Classes="title" FontSize="23" Text="{Binding Title}" Foreground="{StaticResource PlumDeep}" />
+        <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource PlumDeep}" />
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="28,14">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Button Classes="quiet" Content="{Binding ActiveText}" Click="Active_Click" IsVisible="{Binding CanAddExam}" />
+        <TextBlock Grid.Column="1" Classes="error" Text="{Binding Error}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16,0" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+          <Button Classes="secondary" Content="Kapat" Click="Close_Click" IsCancel="True" />
+          <Button Classes="primary" Content="Kaydet" Click="Save_Click" IsVisible="{Binding CanWrite}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid ColumnDefinitions="430,*">
+      <ScrollViewer Padding="28,20,24,20">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="section" Text="Bilgiler" />
+          <v:EmployeeFields x:Name="Fields" />
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Column="1" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+        <Panel>
+          <!-- Kayıtlı çalışan: durum ve geçmiş -->
+          <DockPanel Margin="24,20,28,12">
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,-4,0,8">
+              <TextBlock Classes="section" Text="Kontroller" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" IsVisible="{Binding CanAddExam}">
+                <Button Classes="secondary" Padding="12,6" Content="Kontrol ekle" Click="AddExam_Click" />
+              </StackPanel>
+            </Grid>
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,120,140" Margin="0,0,0,4">
+              <TextBlock Classes="label" Text="Kontrol" />
+              <TextBlock Classes="label" Grid.Column="1" Text="Son yapılan" />
+              <TextBlock Classes="label" Grid.Column="2" Text="Sonraki" Margin="11,0,0,5" />
+            </Grid>
+            <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Exams}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ExamLine">
+                  <Border BorderBrush="#E8E1E5" BorderThickness="0,1,0,0" Padding="0,4" MinHeight="50">
+                    <Grid ColumnDefinitions="*,120,140">
+                      <TextBlock Text="{Binding Label}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Text="{Binding Last}" VerticalAlignment="Center" />
+                      <v:ExamCellView Grid.Column="2" DataContext="{Binding Cell}" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock DockPanel.Dock="Top" Classes="section" Text="Geçmiş" Margin="0,16,0,6" />
+            <Panel>
+              <TextBlock Classes="soft" Text="Henüz kontrol girilmedi." IsVisible="{Binding !HasHistory}" />
+              <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding History}" Margin="0,0,14,0">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HistoryLine">
+                      <Border BorderBrush="#E8E1E5" BorderThickness="0,1,0,0" Padding="0,3" MinHeight="40">
+                        <Grid ColumnDefinitions="92,150,*,Auto">
+                          <TextBlock Text="{Binding Date}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Label}" />
+                            <TextBlock Text="{Binding Reason}" IsVisible="{Binding HasReason}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Plum}" />
+                          </StackPanel>
+                          <TextBlock Grid.Column="2" Classes="soft" Text="{Binding Detail}" VerticalAlignment="Center" />
+                          <Button Grid.Column="3" Classes="quiet" Click="RemoveExam_Click" IsVisible="{Binding CanRemove}" ToolTip.Tip="{Binding RemoveTip}">
+                            <TextBlock Classes="icon" Text="&#xE74D;" FontSize="14" />
+                          </Button>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Panel>
+          </DockPanel>
+        </Panel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>

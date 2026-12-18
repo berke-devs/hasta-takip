@@ -1,0 +1,274 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Renkler: ana renk koyu mor. Kırmızı, turuncu, yeşil ve gri YALNIZ kontrollerin durumunu anlatır
+    (gecikti, yaklaşıyor, tamam, yapılmadı); başka yerde süs olarak kullanılmaz.
+  -->
+  <Styles.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#231820" />
+    <SolidColorBrush x:Key="InkSoft" Color="#594B55" />
+    <SolidColorBrush x:Key="Paper" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Ground" Color="#F6F3F5" />
+    <SolidColorBrush x:Key="Line" Color="#D6CDD3" />
+    <SolidColorBrush x:Key="Plum" Color="#5E0B36" />
+    <SolidColorBrush x:Key="PlumHover" Color="#7A1448" />
+    <SolidColorBrush x:Key="PlumDeep" Color="#3A0621" />
+    <SolidColorBrush x:Key="PlumSoft" Color="#F3E4EC" />
+    <SolidColorBrush x:Key="Overdue" Color="#B3201C" />
+    <SolidColorBrush x:Key="Soon" Color="#AD5200" />
+    <SolidColorBrush x:Key="Okay" Color="#1A6838" />
+    <SolidColorBrush x:Key="Missing" Color="#3F4A5A" />
+    <SolidColorBrush x:Key="Waiting" Color="#175A94" />
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="FontFamily" Value="Segoe UI" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="Background" Value="{StaticResource Paper}" />
+    <Setter Property="Icon" Value="/Assets/hastatakip.ico" />
+  </Style>
+
+  <Style Selector="TextBlock.icon">
+    <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="26" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.section">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Margin" Value="0,0,0,5" />
+  </Style>
+  <Style Selector="TextBlock.soft">
+    <Setter Property="Foreground" Value="{StaticResource InkSoft}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{StaticResource Overdue}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <!-- Düğmeler -->
+  <Style Selector="Button.primary, Button.secondary, Button.danger">
+    <Setter Property="Padding" Value="16,9" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{StaticResource Plum}" />
+    <Setter Property="Foreground" Value="White" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PlumHover}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PlumDeep}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </Style>
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="{StaticResource Paper}" />
+    <Setter Property="Foreground" Value="{StaticResource Plum}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Plum}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PlumSoft}" />
+      <Setter Property="Foreground" Value="{StaticResource Plum}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Plum}" />
+    </Style>
+    <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Ground}" />
+      <Setter Property="Foreground" Value="#8A7D86" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+    </Style>
+  </Style>
+  <Style Selector="Button.danger">
+    <Setter Property="Background" Value="{StaticResource Overdue}" />
+    <Setter Property="Foreground" Value="White" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#931713" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </Style>
+  <!-- Muayene formunun adımları (soldaki sıra) -->
+  <Style Selector="Button.step">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#EBE3E8" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    </Style>
+    <Style Selector="^.selected">
+      <Setter Property="Background" Value="{StaticResource Plum}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="^.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PlumHover}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </Style>
+  <Style Selector="Button.quiet">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource Plum}" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PlumSoft}" />
+      <Setter Property="Foreground" Value="{StaticResource Plum}" />
+    </Style>
+  </Style>
+
+  <!-- Giriş kutuları -->
+  <Style Selector="TextBox, ComboBox, CalendarDatePicker, NumericUpDown">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderBrush" Value="#8D7E88" />
+    <Setter Property="MinHeight" Value="36" />
+  </Style>
+  <Style Selector="TextBox">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="PlaceholderForeground" Value="#6B5D67" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="PlaceholderForeground" Value="#6B5D67" />
+  </Style>
+  <Style Selector="CalendarDatePicker">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="PlaceholderForeground" Value="#6B5D67" />
+  </Style>
+  <!-- Fluent ipucu yazısını yarı saydam çizer, okunmuyor. Şablondaki değeri ancak koşullu bir seçici (:empty, :not) geçer. -->
+  <Style Selector="TextBox:empty /template/ TextBlock#PART_Placeholder">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="ComboBox:not(:disabled) /template/ TextBlock#PlaceholderTextBlock">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="ComboBox, CalendarDatePicker">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="CalendarDatePicker">
+    <Setter Property="SelectedDateFormat" Value="Custom" />
+    <Setter Property="CustomDateFormatString" Value="dd.MM.yyyy" />
+    <Setter Property="PlaceholderText" Value="gg.aa.yyyy" />
+  </Style>
+
+  <!-- Kontrolün durumu: yalnız ilgilenilmesi gereken dolu renkle öne çıkar -->
+  <Style Selector="Border.exam">
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="MinWidth" Value="104" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Background" Value="Transparent" />
+    <Style Selector="^ TextBlock">
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="^ TextBlock.first">
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^.overdue">
+      <Setter Property="Background" Value="{StaticResource Overdue}" />
+      <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <Style Selector="^.soon">
+      <Setter Property="Background" Value="{StaticResource Soon}" />
+      <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <Style Selector="^.ok">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource Okay}" />
+    </Style>
+    <!-- Randevuda izinli mavi, raporlu koyu gri, sevkli mor -->
+    <Style Selector="^.leave">
+      <Setter Property="Background" Value="{StaticResource Waiting}" />
+      <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <Style Selector="^.sick">
+      <Setter Property="Background" Value="{StaticResource Missing}" />
+      <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <Style Selector="^.referred">
+      <Setter Property="Background" Value="{StaticResource Plum}" />
+      <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <!-- Randevuda "Geldi": dolu yeşil -->
+    <Style Selector="^.came">
+      <Setter Property="Background" Value="{StaticResource Okay}" />
+      <Setter Property="TextElement.Foreground" Value="White" />
+    </Style>
+    <Style Selector="^.missing">
+      <Setter Property="BorderBrush" Value="{StaticResource Missing}" />
+      <Setter Property="TextElement.Foreground" Value="{StaticResource Missing}" />
+    </Style>
+    <Style Selector="^.waiting">
+      <Setter Property="BorderBrush" Value="{StaticResource Waiting}" />
+      <Setter Property="TextElement.Foreground" Value="{StaticResource Waiting}" />
+    </Style>
+    <Style Selector="^.none">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource InkSoft}" />
+      <Style Selector="^ TextBlock.first"><Setter Property="FontWeight" Value="Normal" /></Style>
+    </Style>
+  </Style>
+
+  <!-- Listeler -->
+  <Style Selector="DataGrid">
+    <Setter Property="Background" Value="{StaticResource Paper}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="GridLinesVisibility" Value="Horizontal" />
+    <Setter Property="HorizontalGridLinesBrush" Value="#E8E1E5" />
+    <Setter Property="IsReadOnly" Value="True" />
+    <Setter Property="AutoGenerateColumns" Value="False" />
+    <Setter Property="CanUserReorderColumns" Value="False" />
+    <Setter Property="CanUserResizeColumns" Value="True" />
+    <Setter Property="HeadersVisibility" Value="Column" />
+  </Style>
+  <Style Selector="DataGridColumnHeader">
+    <Setter Property="Background" Value="{StaticResource PlumSoft}" />
+    <Setter Property="Foreground" Value="{StaticResource PlumDeep}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Padding" Value="14,0,6,0" />
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+  <Style Selector="DataGridCell">
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="DataGridCell TextBlock.cell">
+    <Setter Property="Margin" Value="14,0,6,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+    <Setter Property="Fill" Value="#FAF5F8" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+    <Setter Property="Fill" Value="#E9CFDC" />
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="DataGridCell:focus /template/ Grid#FocusVisual">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+</Styles>

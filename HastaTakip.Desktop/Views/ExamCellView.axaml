@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+             x:Class="HastaTakip.Desktop.Views.ExamCellView"
+             x:DataType="vm:ExamCell">
+  <Border Classes="exam"
+          Classes.overdue="{Binding IsOverdue}" Classes.soon="{Binding IsSoon}" Classes.ok="{Binding IsOk}"
+          Classes.missing="{Binding IsMissing}" Classes.none="{Binding IsNone}" Classes.waiting="{Binding IsWaiting}"
+          ToolTip.Tip="{Binding Tip}">
+    <StackPanel>
+      <TextBlock Classes="first" Text="{Binding First}" />
+      <TextBlock Text="{Binding Second}" IsVisible="{Binding HasSecond}" />
+    </StackPanel>
+  </Border>
+</UserControl>

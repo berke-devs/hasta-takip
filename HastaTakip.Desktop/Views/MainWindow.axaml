@@ -1,0 +1,251 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+        xmlns:v="using:HastaTakip.Desktop.Views"
+        x:Class="HastaTakip.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="HastaTakip" Width="1480" Height="840" MinWidth="1100" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:TrackingViewModel"><v:TrackingView /></DataTemplate>
+    <DataTemplate DataType="vm:AppointmentsViewModel"><v:AppointmentsView /></DataTemplate>
+    <DataTemplate DataType="vm:FormsViewModel"><v:FormsView /></DataTemplate>
+    <DataTemplate DataType="vm:UsersViewModel"><v:UsersView /></DataTemplate>
+    <DataTemplate DataType="vm:AuditViewModel"><v:AuditView /></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><v:SettingsView /></DataTemplate>
+  </Window.DataTemplates>
+
+  <Window.Styles>
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#EBD9E2" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#531032" />
+        <Setter Property="Foreground" Value="White" />
+      </Style>
+      <Style Selector="^.selected">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="{StaticResource PlumDeep}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+      </Style>
+      <Style Selector="^.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="{StaticResource PlumDeep}" />
+      </Style>
+    </Style>
+    <!-- Üst şerit: zil (İTTS'teki gibi) -->
+    <Style Selector="Button.bell">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="Width" Value="46" />
+      <Setter Property="Height" Value="40" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#531032" />
+        <Setter Property="Foreground" Value="White" />
+      </Style>
+      <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#6A1742" />
+      </Style>
+    </Style>
+    <!-- Okunmamış sayısı: zilin sağ üstünde kırmızı rozet, sayı büyüdükçe yana uzar. -->
+    <Style Selector="Border.badge">
+      <Setter Property="Background" Value="#E0322B" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="MinWidth" Value="16" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="Margin" Value="0,4,4,0" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+      <Setter Property="FontSize" Value="10.5" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Zil kutusu: okunmamış satır pembe zeminli, başlığı kalın, solunda nokta; satır düğmeleri fare üstündeyken görünür. -->
+    <Style Selector="Border.notice">
+      <Setter Property="Height" Value="70" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#EDE6EA" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Style Selector="^.unread"><Setter Property="Background" Value="#FBF3F7" /></Style>
+      <Style Selector="^:pointerover"><Setter Property="Background" Value="#F3E4EC" /></Style>
+    </Style>
+    <Style Selector="TextBlock.ntitle">
+      <Setter Property="FontSize" Value="14.5" />
+      <Setter Property="Foreground" Value="{StaticResource Soon}" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Style Selector="^.overdue"><Setter Property="Foreground" Value="{StaticResource Overdue}" /></Style>
+    </Style>
+    <Style Selector="Border.notice.unread TextBlock.ntitle"><Setter Property="FontWeight" Value="Bold" /></Style>
+    <Style Selector="TextBlock.nline">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="{StaticResource Ink}" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="TextBlock.nmeta">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Foreground" Value="{StaticResource InkSoft}" />
+    </Style>
+    <Style Selector="Button.rowButton">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource InkSoft}" />
+      <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Opacity" Value="0" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#E6D3DD" />
+        <Setter Property="Foreground" Value="{StaticResource Plum}" />
+      </Style>
+    </Style>
+    <Style Selector="Border.notice:pointerover Button.rowButton"><Setter Property="Opacity" Value="1" /></Style>
+    <Style Selector="TextBlock.link">
+      <Setter Property="FontSize" Value="13.5" />
+      <Setter Property="Foreground" Value="{StaticResource PlumHover}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.link:pointerover"><Setter Property="TextDecorations" Value="Underline" /></Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="216,*" RowDefinitions="56,*">
+    <!-- Üst şerit: solda program adı, sağda bildirim zili (İTTS'teki gibi). -->
+    <Border Grid.ColumnSpan="2" Background="{StaticResource PlumDeep}">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="28,0,16,0">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBlock Text="HastaTakip" FontSize="21" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" />
+          <TextBlock Text="Örnek Ambalaj" Foreground="#D9BECB" FontSize="13" VerticalAlignment="Center" Margin="0,3,0,0" />
+        </StackPanel>
+        <v:PassingText x:Name="Greeting" Grid.Column="1" Margin="36,0,20,0" />
+        <Button x:Name="Bell" Grid.Column="2" Classes="bell" Click="Bell_Click" ToolTip.Tip="{Binding BellTip}" VerticalAlignment="Center">
+          <Panel>
+            <TextBlock Classes="icon" Text="&#xEA8F;" FontSize="19" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Border Classes="badge" IsVisible="{Binding HasUnread}"><TextBlock Text="{Binding Badge}" /></Border>
+          </Panel>
+        </Button>
+        <Popup x:Name="NoticePopup" Grid.Column="2" PlacementTarget="{Binding #Bell}" Placement="BottomEdgeAlignedRight" VerticalOffset="6"
+               IsLightDismissEnabled="True">
+          <Border Width="480" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" ClipToBounds="True"
+                  BoxShadow="0 8 24 0 #33000000" Margin="0,0,8,8">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Height="44" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+                <Grid ColumnDefinitions="*,Auto,Auto" Margin="14,0">
+                  <TextBlock Text="Bildirimler" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PlumDeep}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Classes="link" Text="Gecikenleri göster" Margin="0,0,16,0" Tapped="ShowOverdue_Tapped" />
+                  <TextBlock Grid.Column="2" Classes="link" Text="Tümünü okundu işaretle" Tapped="MarkAll_Tapped" />
+                </Grid>
+              </Border>
+              <Panel>
+                <TextBlock Text="Bildiriminiz yok: geciken ya da yaklaşan kontrol yok." Classes="soft" Margin="0,26" HorizontalAlignment="Center"
+                           IsVisible="{Binding !HasNotices}" />
+                <ScrollViewer MaxHeight="560" HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding HasNotices}">
+                  <ItemsControl ItemsSource="{Binding Notices}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:NoticeRow">
+                        <Border Classes="notice" Classes.unread="{Binding !IsRead}" Tapped="Notice_Tapped">
+                          <Grid ColumnDefinitions="24,*,Auto">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource Plum}" IsVisible="{Binding !IsRead}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                              <TextBlock Classes="ntitle" Classes.overdue="{Binding IsOverdue}" Text="{Binding Title}" />
+                              <TextBlock Classes="nline" Text="{Binding Line}" />
+                              <TextBlock Classes="nmeta" Text="{Binding Meta}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" Margin="6,0,10,0" VerticalAlignment="Center">
+                              <Button Classes="rowButton" Content="{Binding ReadGlyph}" ToolTip.Tip="{Binding ReadTip}" Click="NoticeRead_Click" />
+                              <Button Classes="rowButton" Content="&#xE74D;" ToolTip.Tip="Kutudan kaldır" Click="NoticeDismiss_Click" />
+                            </StackPanel>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </Panel>
+            </DockPanel>
+          </Border>
+        </Popup>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Background="{StaticResource PlumDeep}" Padding="14,6,14,14">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="4">
+          <Border IsVisible="{Binding IsDemo}" Background="#FFD9A0" CornerRadius="6" Padding="12,8" Margin="0,0,0,10">
+            <TextBlock Text="DEMO: kişiler uydurma, kapatınca silinir" Foreground="#4A2500" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" />
+          </Border>
+          <StackPanel Margin="14,0,0,8">
+            <TextBlock Text="{Binding UserName}" Foreground="White" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding RoleText}" Foreground="#D9BECB" FontSize="12.5" />
+          </StackPanel>
+          <Button Classes="nav" Click="Password_Click" IsVisible="{Binding !IsDemo}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE8D7;" /><TextBlock Text="Şifremi değiştir" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Click="Logout_Click" IsVisible="{Binding !IsDemo}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xF3B1;" /><TextBlock Text="Çıkış" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <Button Classes="nav" Classes.selected="{Binding OnAppointments}" Click="Appointments_Click" IsVisible="{Binding CanWrite}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE823;" /><TextBlock Text="Randevular" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Classes.selected="{Binding OnTracking}" Click="Tracking_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE787;" /><TextBlock Text="Takip" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Classes.selected="{Binding OnForms}" Click="Forms_Click" IsVisible="{Binding CanWrite}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE8A5;" /><TextBlock Text="Muayene formları" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Classes.selected="{Binding OnUsers}" Click="Users_Click" IsVisible="{Binding IsAdmin}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE716;" /><TextBlock Text="Kullanıcılar" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Classes.selected="{Binding OnAudit}" Click="Audit_Click" IsVisible="{Binding IsAdmin}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE81C;" /><TextBlock Text="İşlem kayıtları" />
+            </StackPanel>
+          </Button>
+          <Button Classes="nav" Classes.selected="{Binding OnSettings}" Click="Settings_Click" IsVisible="{Binding IsAdmin}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="icon" Text="&#xE713;" /><TextBlock Text="Ayarlar" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <ContentControl Grid.Row="1" Grid.Column="1" Content="{Binding Page}" />
+  </Grid>
+</Window>

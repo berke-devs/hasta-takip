@@ -1,0 +1,191 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+             x:Class="HastaTakip.Desktop.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <UserControl.Styles>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="Padding" Value="0,0,0,4" />
+      <Setter Property="Margin" Value="0,0,26,0" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*" Margin="28,22,28,22">
+    <TextBlock Classes="title" Text="Ayarlar" />
+    <TabControl x:Name="Tabs" Grid.Row="1" Margin="0,10,0,0" Padding="0,16,0,0">
+      <TabItem Header="Süreler">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="16" Margin="0,14,0,0">
+              <Button Classes="primary" Content="Süreleri kaydet" Click="SaveRules_Click" />
+              <Panel VerticalAlignment="Center">
+                <TextBlock Text="{Binding RulesMessage}" Foreground="{StaticResource Plum}" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="440" />
+                <TextBlock Classes="error" Text="{Binding RulesError}" MaxWidth="440" />
+              </Panel>
+            </StackPanel>
+          <ScrollViewer>
+          <StackPanel Spacing="16" HorizontalAlignment="Left" Width="620">
+            <TextBlock Classes="soft" Text="Kontrollerin kaç günde bir isteneceği. İşyeri hekimi onaylamadan değiştirmeyin: değişiklik sonraki tarihleri hemen etkiler. Kontrole ayrı bir sonraki tarih yazıldıysa o geçerli kalır." />
+            <ItemsControl ItemsSource="{Binding Groups}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:RuleGroup">
+                  <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12">
+                    <Grid ColumnDefinitions="180,*">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,8,0,0" />
+                      <ItemsControl Grid.Column="1" ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:RuleRow">
+                            <Grid ColumnDefinitions="*,130,40" Margin="0,2">
+                              <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Label}" />
+                                <TextBlock Classes="soft" FontSize="12" Text="{Binding Hint}" IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                              </StackPanel>
+                              <NumericUpDown Grid.Column="1" Value="{Binding Value}" Minimum="0" Maximum="3650" Increment="5" FormatString="0" />
+                              <TextBlock Grid.Column="2" Text="gün" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+
+      <TabItem Header="Hatırlatma">
+        <DockPanel DataContext="{Binding Reminder}">
+          <StackPanel DockPanel.Dock="Bottom" Spacing="10" Margin="0,14,0,0">
+            <Panel>
+              <TextBlock Text="{Binding Message}" Foreground="{StaticResource Plum}" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="620" HorizontalAlignment="Left" />
+              <TextBlock Classes="error" Text="{Binding Error}" MaxWidth="620" HorizontalAlignment="Left" />
+            </Panel>
+            <StackPanel Orientation="Horizontal" Spacing="12" IsEnabled="{Binding !IsBusy}">
+              <Button Classes="primary" Content="Hatırlatmayı kaydet" Click="SaveReminder_Click" />
+              <Button Classes="secondary" Content="Deneme maili gönder" Click="TestMail_Click" IsEnabled="{Binding CanTest}" />
+              <Button Classes="secondary" Content="Bildirimi göster" Click="ShowNotice_Click" />
+            </StackPanel>
+          </StackPanel>
+          <ScrollViewer>
+            <StackPanel Spacing="14" HorizontalAlignment="Left" Width="620">
+              <CheckBox Content="Hatırlatmayı aç" IsChecked="{Binding Enabled}" />
+              <StackPanel IsEnabled="{Binding Enabled}">
+                <TextBlock Classes="label" Text="Masaüstü bildirimi saatleri (iş günleri; birden çoksa virgülle ayırın)" />
+                <TextBox Text="{Binding NoticeTimes}" Width="300" HorizontalAlignment="Left" PlaceholderText="09:00, 10:00, 14:00, 15:00" />
+              </StackPanel>
+              <TextBlock Classes="soft" Text="{Binding HintText}" />
+              <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,14,0,0">
+                <StackPanel Spacing="14" IsEnabled="{Binding Enabled}">
+                  <CheckBox Content="Mail gönder" IsChecked="{Binding MailEnabled}" />
+                  <TextBlock Classes="soft" Text="{Binding MailHint}" />
+                  <TextBlock Classes="soft" Text="{Binding LastText}" />
+                  <StackPanel Spacing="12" IsVisible="{Binding CanEditMail}">
+                    <StackPanel>
+                      <TextBlock Classes="label" Text="Mail günleri" />
+                      <ItemsControl ItemsSource="{Binding Days}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:DayChoice"><CheckBox Content="{Binding Text}" IsChecked="{Binding IsChecked}" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                    <StackPanel>
+                      <TextBlock Classes="label" Text="Mail saati" />
+                      <ComboBox ItemsSource="{Binding Times}" SelectedItem="{Binding Time}" Width="110" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <StackPanel>
+                      <TextBlock Classes="label" Text="Mail gidecek adresler (birden çoksa virgülle ayırın)" />
+                      <TextBox Text="{Binding OwnerMail}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*,16,*">
+                      <StackPanel><TextBlock Classes="label" Text="Hitap (boş bırakılabilir)" /><TextBox Text="{Binding OwnerName}" PlaceholderText="Merhaba ..." /></StackPanel>
+                    </Grid>
+                    <TextBlock Classes="soft" Text="Aşağıdakileri bilgi işlemden alın." Margin="0,6,0,0" />
+                    <Grid ColumnDefinitions="*,16,*">
+                      <StackPanel><TextBlock Classes="label" Text="Mail sunucusu" /><TextBox Text="{Binding Host}" /></StackPanel>
+                      <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Port" />
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                          <NumericUpDown Value="{Binding Port}" Minimum="1" Maximum="65535" FormatString="0" ShowButtonSpinner="False" Width="90" />
+                          <CheckBox Content="Şifreli bağlantı (TLS)" IsChecked="{Binding UseTls}" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,16,*">
+                      <StackPanel><TextBlock Classes="label" Text="Gönderen mail adresi" /><TextBox Text="{Binding From}" /></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,16,*">
+                      <StackPanel><TextBlock Classes="label" Text="Kullanıcı adı (sunucu istiyorsa)" /><TextBox Text="{Binding User}" /></StackPanel>
+                      <StackPanel Grid.Column="2"><TextBlock Classes="label" Text="Mail şifresi (sunucu istiyorsa)" /><TextBox Text="{Binding Password}" PasswordChar="●" PlaceholderText="{Binding PasswordHint}" /></StackPanel>
+                    </Grid>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+
+      <TabItem Header="Bölümler">
+        <DockPanel>
+          <Button DockPanel.Dock="Top" Classes="secondary" Content="Yeni bölüm" Click="NewDepartment_Click" Margin="0,0,0,12" />
+          <DataGrid ItemsSource="{Binding Departments}" RowHeight="38" SelectionMode="Single" MaxWidth="760" HorizontalAlignment="Left" Width="760" DoubleTapped="Department_DoubleTapped">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Bölüm" SortMemberPath="Name" Width="*">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:DepartmentRow"><TextBlock Classes="cell" FontWeight="SemiBold" Text="{Binding Name}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Yaka" SortMemberPath="Collar" Width="130">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:DepartmentRow"><TextBlock Classes="cell" Text="{Binding Collar}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Görme" SortMemberPath="VisionCare" Width="110">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:DepartmentRow"><TextBlock Classes="cell" Text="{Binding VisionCare}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Durum" SortMemberPath="State" Width="110">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:DepartmentRow"><TextBlock Classes="cell" Text="{Binding State}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="" Width="110" CanUserSort="False">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="vm:DepartmentRow"><Button Classes="quiet" Content="Düzenle" Click="EditDepartment_Click" VerticalAlignment="Center" Margin="8,0" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+
+      <TabItem Header="Yedek">
+        <StackPanel Spacing="16" HorizontalAlignment="Left" Width="620">
+          <TextBlock TextWrapping="Wrap" Text="{Binding BackupText}" />
+          <StackPanel>
+            <TextBlock Classes="label" Text="Veri klasörü" />
+            <SelectableTextBlock Text="{Binding Folder}" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="label" Text="Günlük yedekler" />
+            <SelectableTextBlock Text="{Binding DailyFolder}" />
+          </StackPanel>
+          <TextBlock Classes="soft" Text="Yedek dosyasında kimlik numaraları ve sağlık bilgileri vardır. Yalnız yetkili kişilerin ulaşabildiği bir yere koyun." />
+          <Button Classes="primary" Content="Klasör seçip yedek al" Click="Backup_Click" />
+          <TextBlock Text="{Binding BackupMessage}" Foreground="{StaticResource Plum}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        </StackPanel>
+      </TabItem>
+      <TabItem Header="Excel'den aktar">
+        <StackPanel Spacing="16" HorizontalAlignment="Left" Width="620">
+          <TextBlock TextWrapping="Wrap" Text="Periyodik muayene tablosundaki çalışanları, son kontrollerini ve planlanan tarihlerini programa alır. Önce ne aktarılacağı gösterilir; siz onaylamadan hiçbir şey yazılmaz." />
+          <TextBlock Classes="soft" TextWrapping="Wrap" Text="Tabloda ad soyad, yaka, erkek - kadın ve bölüm sütunları olmalı. Programda zaten kayıtlı olan kişiye dokunulmaz. Aktarmadan önce kendiliğinden yedek alınır." />
+          <Button Classes="primary" Content="Excel dosyası seç" Click="Import_Click" />
+          <TextBlock x:Name="ImportMessage" Foreground="{StaticResource Plum}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        </StackPanel>
+      </TabItem>
+      <TabItem Header="İSG programından aktar">
+        <StackPanel Spacing="16" HorizontalAlignment="Left" Width="620">
+          <TextBlock TextWrapping="Wrap" Text="İSG programından çıkarılan aktarma dosyasındaki muayene formlarını (EK-2), vesikalıkları ve eksik kimlik numaralarını programdaki çalışanlara ekler. Her formun tarihi kişinin kontrol geçmişine muayene olarak da yazılır. Önce ne ekleneceği gösterilir; siz onaylamadan hiçbir şey yazılmaz." />
+          <TextBlock Classes="soft" TextWrapping="Wrap" Text="Kişiler kimlik no'sundan, programda kimlik no'su yoksa adından bulunur. Dolu bilgilere dokunulmaz; aynı dosyayı ikinci kez aktarmak bir şey eklemez. Aktarmadan önce kendiliğinden yedek alınır." />
+          <Button Classes="primary" Content="Aktarma dosyası seç" Click="Isg_Click" />
+          <TextBlock x:Name="IsgMessage" Foreground="{StaticResource Plum}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        </StackPanel>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

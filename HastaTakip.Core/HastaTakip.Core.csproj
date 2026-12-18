@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Demo verisindeki vesikalık: programla çizilmiş, kimseye ait olmayan bir resim. -->
+    <EmbeddedResource Include="Data\demo-vesikalik.jpg" LogicalName="demo-vesikalik.jpg" />
+  </ItemGroup>
+</Project>

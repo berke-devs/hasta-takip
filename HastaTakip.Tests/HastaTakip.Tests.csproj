@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HastaTakip.Core\HastaTakip.Core.csproj" />
+    <ProjectReference Include="..\HastaTakip.Server\HastaTakip.Server.csproj" />
+  </ItemGroup>
+</Project>

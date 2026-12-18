@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HastaTakip.Desktop.ViewModels"
+             xmlns:core="using:HastaTakip.Core"
+             x:Class="HastaTakip.Desktop.Views.AuditView"
+             x:DataType="vm:AuditViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="28,22,28,22">
+    <StackPanel>
+      <TextBlock Classes="title" Text="İşlem kayıtları" />
+      <TextBlock Classes="soft" Text="Kim, ne zaman, neyi değiştirdi. Son 2000 işlem." />
+    </StackPanel>
+    <TextBox Grid.Row="1" Width="300" HorizontalAlignment="Left" Margin="0,16,0,12" Text="{Binding Search}" PlaceholderText="Kişi, işlem ya da kullanıcı ara">
+      <TextBox.InnerLeftContent><TextBlock Classes="icon" Text="&#xE721;" FontSize="14" Margin="10,0,0,0" /></TextBox.InnerLeftContent>
+    </TextBox>
+    <DataGrid Grid.Row="2" ItemsSource="{Binding Entries}" RowHeight="38">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Zaman" SortMemberPath="At" Width="160">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="core:AuditEntry"><TextBlock Classes="cell" Text="{Binding At, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" /></DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Kullanıcı" SortMemberPath="User" Width="170">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="core:AuditEntry"><TextBlock Classes="cell" Text="{Binding User}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="İşlem" SortMemberPath="Action" Width="210">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="core:AuditEntry"><TextBlock Classes="cell" FontWeight="SemiBold" Text="{Binding Action}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Kişi ya da bölüm" SortMemberPath="Subject" Width="200">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="core:AuditEntry"><TextBlock Classes="cell" Text="{Binding Subject}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Ayrıntı" SortMemberPath="Detail" Width="*">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate x:DataType="core:AuditEntry"><TextBlock Classes="cell" Text="{Binding Detail}" ToolTip.Tip="{Binding Detail}" /></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>
